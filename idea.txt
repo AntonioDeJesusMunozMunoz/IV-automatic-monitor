@@ -1,0 +1,42 @@
+CNN entrenada con transfer learning de yolov8 
+para identificacion de gotas, caudal, ... para
+el uso de cronometrado de la caida de gotas y 
+programación de alertas si el tiempo no es el 
+mencionado por el usuario.
+
+=======================IMPLEMENTACION=========================
+-iniciar con yolov8
+-usar seed
+-usar paro anticiapdo en 40 epocas
+-usar dropout de 10-20% en solo capas ocultas
+-Usar aumento de datos
+    -transformaciones geometricas y JUSTIFICARLAS
+    -transformaciones fotometricas y JUSTIFICARLAS
+-datos 80% entrenamiento y 20% validacion sin test
+-clases
+    +minimo 30 fotos por clase antes de aumento despues 120~
+    -caudal
+    -gota
+    -
+-usar roboflow para etiquetado de datos
+-Usar modelo de tracking, el BOT-SORT o quiza no, como quieras
+======================APLICACION ACOMPANANTE====================
+-Pantalla de control
+    -poner cada cuanto debe de caer la gota
+-Pantalla de settings
+    -como se va a conectar a la laptop corriendo el modelo
+
+-notificaciones (con ntfy?)
+
+=======================PRESENTACION============================
+-tomar metricas de:
+    -curva de precision
+    -metricas?
+    -accuracy
+    -matriz de confusion
+-sube puntos:
+-Subir trabajo en:
+    -github
+    -mendeley data
+-presentacion:
+    -interfaz bonita (pero con que funcione es aprobatorio)
