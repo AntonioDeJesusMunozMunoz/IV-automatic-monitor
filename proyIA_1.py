@@ -14,14 +14,14 @@ from ultralytics import YOLO
 def main():
     model = YOLO("yolov8n-seg.pt")
     model.train(
-        data= "./data/proyIA_8020_3/data.yaml", 
+        data= "./data/proyIA_8020_3X2/data.yaml", 
         epochs = 100,
         patience = 40, 
         imgsz=640, 
         seed=67,
         deterministic=True,
         device = 0,
-        name = "8020_3_NO_2"
+        name = "8020_3X2"
         )
 
 if __name__ == "__main__":
