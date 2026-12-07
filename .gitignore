@@ -4,5 +4,6 @@ data/
 cambiarA8020.py
 contarImagenes.py
 runs/segment/
+runs/detect/
 yolo*.pt
 .vscode/

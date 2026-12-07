@@ -12,16 +12,18 @@ from ultralytics import YOLO
 #================ Entrenamiento ================================
 #TODO de momento usamos nano para iterar rapido
 def main():
-    model = YOLO("yolov8n-seg.pt")
+    model = YOLO("yolo26n.pt")
     model.train(
-        data= "./data/proyIA_8020_3X2/data.yaml", 
+        data= "./data/solo_camara_goteo_8020/data.yaml", 
         epochs = 100,
         patience = 40, 
         imgsz=640, 
         seed=67,
         deterministic=True,
         device = 0,
-        name = "8020_3X2"
+        name = "solo_caudal_26n-2",
+        cls = 1.0,
+        save_period = 10
         )
 
 if __name__ == "__main__":

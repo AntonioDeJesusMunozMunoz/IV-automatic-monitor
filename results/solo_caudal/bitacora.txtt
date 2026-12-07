@@ -1,0 +1,39 @@
+------ 29/11/2026 Setup de enviroment y primer test run ---------
+-se instalo ultralytics, creo el venv, repo de git y github
+-se decidio usar el tamaño nano de yolov8 para mas rapido debugging
+-se decidio usar solo 3 clases:
+    -caudal
+    -gota
+    -flujo continuo
+-se etiquetaron pocas imagenes con roboflow
+-------------------------- fin dia ------------------------------
+-Se terminaron de etiquetar las imagenes
+    -se decidio un split de 80/20 porque fueron
+        -pocas imagenes de flujo
+
+datos:
+    -las clases estan desbalanceadas (2:1 con favor a gotas)
+    -falta la clase de caudal
+    -muchas de las imagenes de flujo son repetidas, es necesario mas imagenes de flujo puro
+    -las imageenes de flujo son malas, necesitan ser iguales a las de un caudal real (una linea recta con variaciones minimas)
+    -el fondo debe de cambiar, el modelo de momento es incapaz de reconocer nada si no hay un fondo uniforme blanco    
+-------------------------- 04/12/2026 ------------------------------------
+se creo datos 2, se intento con las nuevas imagenes etiquetadas, sin blanco y negro
+    -el modelo se comportó peor, fue incapaz de reconocer nada en general
+-se añadieron las imagenes originales
+    -el modelo se comportó similar, un poco mas capas de detectar pero objetos aleatorios
+-se cambio de camara a una de misma calidad a la camara de entrenamiento y se volvieron a probar los 3 modelos
+    -modelo 1 (nano): incapaz de reconocer nada
+    -modelo 2 (3): incapaz de reconocer aunque bajo las condiciones ideales de vez en cuando reconocia
+    -modelo 3 (3X2): reconocia demasiados objetos al azar como las 2 clases, 
+        PERO bajo condiciones ideales era capas de reconocer las gotas bastante bien
+-se cambio el split de validacion y entrenamiento porque no era realmente 8020
+    -la matriz de confusion no cambio nada
+    PERO DESPUES ME DI CUENTA DE QUE LO HICE MAL Y NO CAMBIO NADOTA
+    -lo hice bien
+        - la matriz de confusion mejoro un poco (67 -> 57 en identificar fondo como un objeto)
+        -el modelo es increiblemente capaz en no identificar falsos positivos aun asi, tomar fotos del entorno donde se va a usar
+            basicamente elimina los falsos positivos
+        -pero tambien empeoraron (obviamente) los falsos negativos
+            si se apunta la camara hacia abajo como -30 grados es muy bueno detectando gotas PERO NO flujo continuo
+            yolo 26 dio la misma matriz de confusion pero menores falsos positivos en las areas fotografeadas

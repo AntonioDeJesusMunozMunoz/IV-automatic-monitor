@@ -1,7 +1,7 @@
 from pathlib import Path
 import shutil
 
-root = Path("data/proyIA_8020_3")
+root = Path("data/fotos_camara_goteo")
 fixed_files = 0
 fixed_rows = 0
 

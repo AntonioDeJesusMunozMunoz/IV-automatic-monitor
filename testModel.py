@@ -19,7 +19,7 @@ def elegirArchivo():
         root.destroy()
 
 #================================vars============================
-SOURCE = 0  # webcam index, or "http://<phone-ip>:8080/video
+SOURCE = "http://192.168.100.76:8080/video"
 
 model = YOLO(elegirArchivo())
 
