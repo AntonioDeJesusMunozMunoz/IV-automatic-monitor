@@ -14,14 +14,14 @@ from ultralytics import YOLO
 def main():
     model = YOLO("yolo26n.pt")
     model.train(
-        data= "./data/proyIA_fotos_tecX3X2/data.yaml", 
+        data= "./data/proyIA_fotos_tecX3X2XCamara/data.yaml", 
         epochs = 100,
         patience = 40, 
         imgsz=640, 
         seed=67,
         deterministic=True,
         device = 0,
-        name = "fotos_tec_3X2_26n",
+        name = "fotos_tec_3X2XCamara_26n",
         cls = 1.0,
         save_period = 10
         )

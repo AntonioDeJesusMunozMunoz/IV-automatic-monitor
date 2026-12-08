@@ -2,8 +2,8 @@ from pathlib import Path
 import shutil
 import yaml
 
-SOURCES = [Path("data/fotosTec_8020"), Path("data/proyIA_8020_3X2")]
-OUT = Path("proyIA_fotos_tecX3X2")
+SOURCES = [Path("data/proyIA_fotos_tecX3X2"), Path("data/fotos_camara_goteo")]
+OUT = Path("proyIA_fotos_tecX3X2XCamara")
 DEDUPE = True  # skip images from later datasets whose source image is already in an earlier one
 
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
