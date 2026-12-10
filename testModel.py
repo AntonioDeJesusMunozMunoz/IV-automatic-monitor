@@ -19,7 +19,7 @@ def elegirArchivo():
         root.destroy()
 
 #================================vars============================
-SOURCE = 0  # webcam index, or "http://<phone-ip>:8080/video
+SOURCE = "http://192.168.100.219:8080/video"
 
 model = YOLO(elegirArchivo())
 
@@ -42,7 +42,7 @@ while True:
 
     # frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)  # uncomment if your training images were portrait
 
-    r = model.predict(frame, conf=0.25, imgsz=640, device=0, verbose=False)[0]
+    r = model.track(frame, tracker="botsort.yaml", conf=0.25, imgsz=640, device=0, verbose=False, )[0]
     out = r.plot()  # frame with masks, labels, confidences drawn
 
     now = time.perf_counter()
