@@ -50,7 +50,7 @@ class LatestFrame:
 
 
 # ================================vars============================
-SOURCE = "http://192.168.100.219:8080/video"
+SOURCE = "http://10.49.127.218:8080/video"
 TARGET_FPS = 10
 interval = 1.0 / TARGET_FPS
 
